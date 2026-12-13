@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101018">
+  <title>AfterText</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section id="auth-screen" class="auth-screen">
+      <div class="brand-mark">A</div>
+      <h1>AfterText</h1>
+      <p class="muted">A little space to talk.</p>
+      <div class="auth-card">
+        <div class="tabs">
+          <button id="login-tab" class="tab active" type="button">Log in</button>
+          <button id="signup-tab" class="tab" type="button">Create account</button>
+        </div>
+        <form id="auth-form">
+          <label for="auth-username">Username</label>
+          <input id="auth-username" autocomplete="username" minlength="3" maxlength="20"
+                 pattern="[A-Za-z0-9_]+" placeholder="your_username" required>
+          <label for="auth-password">Password</label>
+          <input id="auth-password" type="password" autocomplete="current-password"
+                 minlength="8" placeholder="At least 8 characters" required>
+          <button id="auth-submit" class="primary full" type="submit">Log in</button>
+          <p id="auth-message" class="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <p class="tiny muted">Use a unique password. Never reuse your school or personal account password.</p>
+    </section>
+
+    <section id="messenger-screen" class="messenger hidden">
+      <aside class="sidebar">
+        <header class="sidebar-header">
+          <div>
+            <div class="eyebrow">MESSENGER</div>
+            <h2>AfterText</h2>
+          </div>
+          <button id="logout-button" class="icon-button" type="button" title="Log out">↪</button>
+        </header>
+        <div class="profile-chip">
+          <div id="my-avatar" class="avatar">A</div>
+          <div class="profile-copy">
+            <strong id="my-username">@you</strong>
+            <span class="muted tiny">Your account</span>
+          </div>
+        </div>
+        <div class="search-wrap">
+          <label for="user-search">Find people</label>
+          <input id="user-search" placeholder="Search usernames..." autocomplete="off">
+          <div id="search-results" class="search-results"></div>
+        </div>
+        <div class="section-heading">YOUR CHATS</div>
+        <div id="chat-list" class="chat-list">
+          <p class="muted empty-note">Your conversations will show up here.</p>
+        </div>
+        <p class="sidebar-foot muted tiny">Messages are shared with the people in each conversation.</p>
+      </aside>
+
+      <section class="chat-panel">
+        <div id="welcome-panel" class="welcome-panel">
+          <div class="welcome-icon">✦</div>
+          <h2>You're all set.</h2>
+          <p class="muted">Search for a username to start a conversation.</p>
+        </div>
+        <div id="active-chat" class="active-chat hidden">
+          <header class="chat-header">
+            <div id="chat-avatar" class="avatar">?</div>
+            <div>
+              <strong id="chat-username">@username</strong>
+              <div class="muted tiny">Direct message</div>
+            </div>
+          </header>
+          <div id="messages" class="messages" aria-live="polite"></div>
+          <form id="message-form" class="composer">
+            <input id="message-input" maxlength="2000" placeholder="Write a message..." autocomplete="off">
+            <button class="primary send-button" type="submit" aria-label="Send message">➤</button>
+          </form>
+          <p class="tiny muted composer-note">Be respectful. Don't share private information with people you don't know.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
